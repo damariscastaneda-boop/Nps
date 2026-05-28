@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>One Pager — Consola Operativa CX NPS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f0f5;
+      color: #1a1a2e;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 32px auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+    }
+
+    /* HEADER */
+    header {
+      background: #1a1a2e;
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header .brand { display: flex; align-items: center; gap: 14px; }
+    header .logo-icon {
+      width: 44px; height: 44px;
+      background: #00d4aa;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    header .brand-text .name {
+      font-size: 20px; font-weight: 800; color: #00d4aa; letter-spacing: 1px;
+    }
+    header .brand-text .sub {
+      font-size: 13px; color: #8888aa; margin-top: 2px;
+    }
+    header .meta { text-align: right; }
+    header .meta .status {
+      background: rgba(0,212,170,0.15);
+      color: #00d4aa; font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 4px;
+    }
+    header .meta .date { font-size: 12px; color: #8888aa; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 40px 40px 32px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 10px; line-height: 1.3;
+    }
+    .hero h1 span { color: #00d4aa; }
+    .hero p { font-size: 15px; color: #aaaacc; max-width: 600px; margin: 0 auto; }
+
+    /* BADGES */
+    .badges {
+      display: flex; justify-content: center; gap: 12px;
+      padding: 18px 40px; background: #16213e; flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(0,212,170,0.12);
+      border: 1px solid rgba(0,212,170,0.3);
+      color: #00d4aa;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 20px;
+    }
+
+    /* CONTENT */
+    .content { padding: 36px 40px; }
+
+    /* SECTION TITLE */
+    .section { margin-bottom: 28px; }
+    .section-title {
+      background: #1a1a2e;
+      color: #fff;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 6px;
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title span { color: #00d4aa; font-size: 16px; }
+
+    /* COLORED BOXES */
+    .box {
+      border-radius: 10px; padding: 16px 20px;
+    }
+    .box p { font-size: 14px; line-height: 1.7; color: #333; }
+    .box p strong { color: #1a1a2e; }
+    .box-objetivo { background: #e6faf7; border-left: 4px solid #00d4aa; }
+    .box-problema { background: #fff3f3; border-left: 4px solid #e05555; }
+    .box-solucion { background: #f0fdf4; border-left: 4px solid #10b981; }
+    .box-dark {
+      background: #1a1a2e; border-radius: 10px; padding: 18px 22px;
+    }
+    .box-dark p { font-size: 13px; color: #ccd; line-height: 2; }
+    .box-dark strong { color: #00d4aa; }
+
+    /* TWO COLUMNS */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* FLUJO */
+    .flow {
+      display: flex; align-items: center;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .flow-step {
+      background: #e6faf7;
+      border: 1.5px solid #b2ede3;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 11px; color: #1a1a2e; font-weight: 600;
+      min-width: 110px; flex: 1;
+    }
+    .flow-step .step-icon { font-size: 18px; display: block; margin-bottom: 5px; }
+    .flow-arrow { font-size: 18px; color: #00d4aa; font-weight: 800; }
+
+    /* INFO TABLE */
+    .info-table {
+      width: 100%; border-collapse: collapse;
+      border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+    .info-table tr:nth-child(even) td:first-child { background: #f5f5fa; }
+    .info-table tr:nth-child(odd) td:first-child { background: #eeeef7; }
+    .info-table td {
+      padding: 10px 16px; font-size: 13px;
+      border-bottom: 1px solid #ebebf5;
+    }
+    .info-table td:first-child { font-weight: 600; width: 200px; color: #1a1a2e; }
+    .info-table td:last-child { color: #444; }
+
+    /* BENEFITS */
+    .benefit {
+      display: flex; align-items: flex-start;
+      gap: 12px; padding: 10px 0;
+      border-bottom: 1px solid #f0f0f5;
+    }
+    .benefit:last-child { border-bottom: none; }
+    .benefit-icon {
+      background: #e6faf7; border-radius: 8px;
+      padding: 8px; font-size: 16px; flex-shrink: 0;
+    }
+    .benefit-text strong { display: block; font-size: 13px; color: #1a1a2e; margin-bottom: 2px; }
+    .benefit-text span { font-size: 12px; color: #666; line-height: 1.5; }
+
+    /* TAGS */
+    .tag {
+      display: inline-block;
+      background: #e6faf7; color: #007a63;
+      border-radius: 20px; padding: 4px 12px;
+      font-size: 12px; font-weight: 600; margin: 3px;
+    }
+
+    /* BULLETS */
+    .bullets { list-style: none; }
+    .bullets li {
+      font-size: 14px; color: #333; padding: 5px 0 5px 20px;
+      position: relative; border-bottom: 1px solid #f0f0f5;
+    }
+    .bullets li:last-child { border-bottom: none; }
+    .bullets li::before {
+      content: "▸"; color: #00d4aa; font-size: 12px;
+      position: absolute; left: 0; top: 6px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1a1a2e;
+      padding: 16px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    footer p { font-size: 12px; color: #8888aa; }
+    footer .confidential {
+      background: rgba(0,212,170,0.15);
+      color: #00d4aa; font-size: 11px; font-weight: 600;
+      padding: 4px 12px; border-radius: 12px;
+    }
+
+    /* IMPACTO EN TIEMPO */
+    .tiempo-grid {
+      display: flex; align-items: center; gap: 20px;
+    }
+    .tiempo-card {
+      flex: 1; border-radius: 10px; padding: 24px; text-align: center;
+    }
+    .tiempo-card.antes {
+      background: #fff3f3; border: 2px solid #ffb3b3;
+    }
+    .tiempo-card.despues {
+      background: #e6faf7; border: 2px solid #00d4aa;
+    }
+    .tiempo-label {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1px; color: #888; margin-bottom: 10px;
+    }
+    .tiempo-num {
+      font-size: 48px; font-weight: 800; line-height: 1; margin-bottom: 6px;
+    }
+    .tiempo-card.antes .tiempo-num { color: #e05555; }
+    .tiempo-card.despues .tiempo-num { color: #00a884; }
+    .tiempo-sub {
+      font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    }
+    .tiempo-card.antes .tiempo-sub { color: #c44; }
+    .tiempo-card.despues .tiempo-sub { color: #007a63; }
+    .tiempo-desc {
+      font-size: 12px; color: #666; line-height: 1.5;
+    }
+    .tiempo-flecha {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .flecha-icon {
+      font-size: 32px; color: #1a1a2e; font-weight: 800;
+    }
+    .ahorro-badge {
+      background: #1a1a2e; color: #00d4aa;
+      font-size: 12px; font-weight: 700;
+      padding: 5px 14px; border-radius: 20px; white-space: nowrap;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <header>
+    <div class="brand">
+      <div class="logo-icon">📊</div>
+      <div class="brand-text">
+        <div class="name">CONSOLA CX NPS</div>
+        <div class="sub">Ecosistema Inner Loop · HubSpot &amp; Lovable</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="status">🚀 En Implementación</div>
+      <div class="date">Área: CX &amp; Operaciones B2B</div>
+    </div>
+  </header>
+
+  <!-- ── HERO ───────────────────────────────────────────────── -->
+  <div class="hero">
+    <h1>Gestión Automatizada del Inner Loop<br>→ <span>NPS &amp; Cierre de Ciclo B2B</span></h1>
+    <p>Captura automática de encuestas, bandeja táctica priorizada por empresa y auditoría de causas raíz: el ciclo completo de satisfacción cerrado al 100% cada mes.</p>
+  </div>
+
+  <!-- ── BADGES ─────────────────────────────────────────────── -->
+  <div class="badges">
+    <span class="badge">HubSpot (Origen NPS)</span>
+    <span class="badge">Lovable (Consola Operativa)</span>
+    <span class="badge">Primer Contacto &lt;48h hábiles</span>
+    <span class="badge">Prioridad B2B por Empresa</span>
+    <span class="badge">Cierre de Ciclo 100% / Mes</span>
+  </div>
+
+  <!-- ── CONTENT ────────────────────────────────────────────── -->
+  <div class="content">
+
+    <!-- OBJETIVO -->
+    <div class="section">
+      <div class="section-title"><span>🎯</span> Objetivo</div>
+      <div class="box box-objetivo">
+        <p><strong>Automatizar la captura de encuestas de NPS</strong> originadas en HubSpot, incluyendo el campo especial <strong>'CALIFICACIÓN ENCUESTA CSAT'</strong> para la nueva encuesta de correo, garantizando que cada respuesta sea recibida y clasificada sin pérdida de datos. En paralelo, <strong>centralizar la bandeja de llamadas operativas</strong> de Andrea priorizando la identidad de las empresas (contexto B2B): nombre de la compañía, sector e historial visibles antes de cada llamada. Finalmente, <strong>auditar las causas raíz</strong> de insatisfacción en la pestaña de Analítica con reporte CSV automático listo para los comités semanales de procesos.</p>
+      </div>
+    </div>
+
+    <!-- PROBLEMA / SOLUCIÓN -->
+    <div class="section two-col">
+      <div>
+        <div class="section-title"><span>⚠️</span> Problema</div>
+        <div class="box box-problema">
+          <p>Tareas dispersas entre correo, Excel y HubSpot sin una bandeja centralizada. Métricas de SLA calculadas en <strong>horas y minutos</strong> que generan fatiga cognitiva en el agente durante llamadas de contención. <strong>Cero visibilidad macro</strong> sobre causas raíz: no existe registro sistemático de por qué se quejan los clientes ni qué área es responsable, lo que provoca pérdida de casos críticos de Detractores.</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-title"><span>✅</span> Solución</div>
+        <div class="box box-solucion">
+          <p>Tablero de control en Lovable con <strong>tres pestañas especializadas</strong> (Executive, Operations, Analítica), cada una diseñada para un usuario y contexto distinto. <strong>Estados binarios simples</strong> ("A Tiempo" / "Vencido") para el primer contacto, eliminando cronómetros complejos. Bandeja B2B con contexto completo de empresa antes de cada llamada y exportación CSV automática para comités.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLUJO OPERATIVO -->
+    <div class="section">
+      <div class="section-title"><span>⚙️</span> Flujo Operativo — Inner Loop Completo</div>
+      <div class="flow">
+        <div class="flow-step"><span class="step-icon">📤</span>Envío de<br>Encuesta</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">📥</span>Recepción de<br>Feedback</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">🔔</span>Alerta en<br>Consola Lovable</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">📞</span>Primer<br>Contacto &lt;48h</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">📋</span>Registro<br>Imputabilidad</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-icon">✅</span>Cierre de<br>Ciclo 100%</div>
+      </div>
+    </div>
+
+    <!-- ARQUITECTURA + BENEFICIOS -->
+    <div class="section two-col">
+      <div>
+        <div class="section-title"><span>🛠️</span> Arquitectura Tecnológica</div>
+        <table class="info-table">
+          <tr><td>Origen de Datos</td><td>Respuestas de Feedback HubSpot (campos indexados condicionales por encuesta)</td></tr>
+          <tr><td>Campo CSAT Correo</td><td>'CALIFICACIÓN ENCUESTA CSAT' — nueva encuesta de correo indexada junto al score NPS</td></tr>
+          <tr><td>Interfaz de Gestión</td><td>Lovable — Bandeja con orden de prioridad B2B por empresa</td></tr>
+          <tr><td>Indicador 1</td><td>Primer Contacto &lt;48h hábiles (Colombia) → A Tiempo / Vencido</td></tr>
+          <tr><td>Indicador 2</td><td>Cierre de Ciclo Mensual → 100% de casos solucionados de fondo</td></tr>
+          <tr><td>Exportación</td><td>CSV automático de imputabilidad listo para comités semanales</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-title"><span>💡</span> Beneficios Clave</div>
+        <div class="benefit">
+          <div class="benefit-icon">🎯</div>
+          <div class="benefit-text">
+            <strong>Estados Binarios — Cero Fatiga Cognitiva</strong>
+            <span>El agente ve solo "A Tiempo" o "Vencido", sin leer cronómetros de horas y minutos durante llamadas de contención.</span>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🏢</div>
+          <div class="benefit-text">
+            <strong>Contexto B2B Completo Antes de Llamar</strong>
+            <span>Nombre de empresa, sector, historial y NPS previo visibles en la bandeja antes de marcar el número.</span>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">📊</div>
+          <div class="benefit-text">
+            <strong>Auditoría de Causa Raíz Automática</strong>
+            <span>Imputabilidad (Agente, Proceso, Cliente) y escalamientos a TI o Facturación trazados y exportables en CSV.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLES + TRES PESTAÑAS -->
+    <div class="section two-col">
+      <div>
+        <div class="section-title"><span>👥</span> Roles y Participantes</div>
+        <p style="font-size:12px;color:#666;margin-bottom:8px;">Gestión Operativa:</p>
+        <span class="tag">📞 Andrea (CX Operations)</span>
+        <span class="tag">🏢 Responsable por Empresa B2B</span>
+        <p style="font-size:12px;color:#666;margin: 14px 0 8px;">Seguimiento y Estrategia:</p>
+        <span class="tag">📈 Dirección CX (Executive View)</span>
+        <span class="tag">🔁 Líderes de Proceso (Escalamientos)</span>
+        <p style="font-size:12px;color:#666;margin: 14px 0 8px;">Áreas Receptoras de Escalamiento:</p>
+        <span class="tag">💻 TI</span>
+        <span class="tag">💳 Facturación</span>
+        <span class="tag">⚙️ Procesos</span>
+      </div>
+      <div>
+        <div class="section-title"><span>📝</span> Las Tres Pestañas de Lovable</div>
+        <div class="box-dark">
+          <p>
+            PESTAÑA 1 — EXECUTIVE VIEW: <strong>NPS macro histórico con acumulación real de volúmenes brutos para Q1 y Q2.</strong><br>
+            PESTAÑA 2 — CX OPERATIONS: <strong>Bandeja táctica de Andrea con estados limpios A Tiempo / Vencido y contexto B2B por empresa.</strong><br>
+            PESTAÑA 3 — ANALÍTICA &amp; VOC: <strong>Gráficos de Imputabilidad (Agente, Proceso, Cliente) y matriz de escalamientos a TI y Facturación.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPACTO COMPARATIVO -->
+    <div class="section">
+      <div class="section-title"><span>📈</span> Impacto Operativo — Antes vs. Después</div>
+      <div class="tiempo-grid">
+        <div class="tiempo-card antes">
+          <div class="tiempo-label">Operación Actual</div>
+          <div class="tiempo-num" style="font-size:28px; padding: 10px 0;">Disperso<br>y Manual</div>
+          <div class="tiempo-sub">Sin trazabilidad ni contexto</div>
+          <div class="tiempo-desc">Pérdida de casos críticos de Detractores, confusión con cronómetros de SLA en horas y minutos, cero datos agregados de dolores, y reportes manuales tardíos que llegan después del comité.</div>
+        </div>
+        <div class="tiempo-flecha">
+          <div class="flecha-icon">→</div>
+          <div class="ahorro-badge">Cierre 100% / Mes</div>
+        </div>
+        <div class="tiempo-card despues">
+          <div class="tiempo-label">Con Consola CX NPS</div>
+          <div class="tiempo-num">B2B</div>
+          <div class="tiempo-sub">Control Total &amp; Claridad</div>
+          <div class="tiempo-desc">Cada Detractor capturado y alertado automáticamente, llamadas rápidas sin fatiga mental con estados binarios, y reportes CSV de causas raíz listos antes del comité semanal de procesos.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────── -->
+  <footer>
+    <p>Ecosistema NPS Inner Loop · Flujo: HubSpot → Lovable → Cierre de Ciclo · Área CX B2B</p>
+    <span class="confidential">USO INTERNO</span>
+  </footer>
+
+</div>
+</body>
+</html>
